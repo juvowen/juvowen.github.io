@@ -1,0 +1,7 @@
+# originals, kept locally only
+*.PNG
+*.png
+Personal_photo.jpg
+images/orbit.jpg
+images/spire.jpg
+.DS_Store

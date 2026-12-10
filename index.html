@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juvenson Pierre</title>
+  <meta name="description" content="Juvenson Pierre: building things with machine learning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --text: #1b1b1b;
+      --muted: #6b6b6b;
+      --rule: #d9d7d0;
+      --link: #1b1b1b;
+      --link-underline: #b5b2a8;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0b0c;
+        --text: #e8e6e1;
+        --muted: #8d8b86;
+        --rule: #26262a;
+        --link: #e8e6e1;
+        --link-underline: #55545a;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    /* nav, set in small monospace like a line of plain links */
+    nav {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      text-transform: lowercase;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.1rem;
+      color: var(--muted);
+    }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--text); }
+
+    /* banner: the network drawing, blended into the page so its grey background disappears */
+    .banner {
+      margin: 2.5rem -1.5rem 0;
+      overflow: hidden;
+    }
+    .banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2880 / 1350;
+      object-fit: cover;
+      filter: brightness(1.09) contrast(1.15);
+      mix-blend-mode: multiply;
+      animation: breathe 14s ease-in-out infinite;
+    }
+    @media (prefers-color-scheme: dark) {
+      .banner img {
+        filter: invert(1) brightness(0.95) contrast(1.2);
+        mix-blend-mode: screen;
+      }
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .banner img { animation: none; }
+    }
+
+    h1 {
+      font-weight: 500;
+      font-size: 2.3rem;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 1.5rem 0 0.25rem;
+    }
+    .tagline {
+      color: var(--muted);
+      font-style: italic;
+      margin: 0.5rem 0 2.25rem;
+      padding-left: 1rem;
+      border-left: 2px solid var(--rule);
+    }
+    .tagline p { margin: 0 0 0.35rem; }
+    .tagline cite {
+      font-family: var(--mono);
+      font-style: normal;
+      font-size: 0.7rem;
+      letter-spacing: 0.02em;
+    }
+
+    h2 {
+      font-family: var(--mono);
+      font-weight: 400;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin: 3rem 0 1rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    p { margin: 0 0 1.1rem; }
+    strong { font-weight: 500; }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-decoration-color: var(--link-underline);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.15s;
+    }
+    a:hover { text-decoration-color: currentColor; }
+
+    /* portrait, floated beside the intro */
+    .portrait {
+      float: right;
+      width: 150px;
+      margin: 0.35rem 0 1rem 1.5rem;
+    }
+    .portrait img {
+      display: block;
+      width: 150px;
+      height: 190px;
+      object-fit: cover;
+      object-position: 50% 12%;
+      border-radius: 2px;
+    }
+    .clear { clear: both; }
+
+    ul.list { list-style: none; padding: 0; margin: 0; }
+    ul.list li {
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      gap: 1rem;
+      padding: 0.35rem 0;
+    }
+    ul.list .when {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding-top: 0.3rem;
+    }
+    ul.list .what span { color: var(--muted); }
+
+    footer {
+      margin-top: 3.5rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 520px) {
+      body { font-size: 17.5px; }
+      main { padding-top: 2rem; }
+      h1 { font-size: 1.9rem; }
+      .portrait { width: 110px; margin-left: 1rem; }
+      .portrait img { width: 110px; height: 140px; }
+      ul.list li { grid-template-columns: 1fr; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="#about">about</a>
+      <a href="mailto:juvenson108@gmail.com">email</a>
+      <a href="https://github.com/juvowen">github</a>
+      <a href="https://www.linkedin.com/in/juvensonpierre/">linkedin</a>
+    </nav>
+
+    <div class="banner" aria-hidden="true">
+      <img src="images/network.jpg" alt="">
+    </div>
+
+    <h1>Juvenson Pierre</h1>
+    <blockquote class="tagline">
+      <p>“The proper function of man is to live, not to exist. I shall not waste my days in trying to prolong them. I shall use my time.”</p>
+      <cite>— Jack London, as quoted by James Bond</cite>
+    </blockquote>
+
+    <section id="about">
+      <figure class="portrait">
+        <img src="images/me.jpg" alt="Portrait of Juvenson Pierre">
+      </figure>
+
+      <p>Hi, I'm Juvenson. I like building things, and lately most of what I build involves <strong>machine learning</strong> and <strong>Data Applications</strong>.</p>
+
+      <p>I'm drawn to fields where careful modeling meets real stakes. That means <strong>quantitative finance</strong>, where you have to be right about noisy data, and <strong>medical research</strong>, where getting it right helps people. I'm also into <strong>rockets</strong>, mostly because they're very hard engineering that you can watch work.</p>
+
+      <p>Outside of that I spend a lot of time with <strong>art</strong> and <strong>good film</strong>.</p>
+      <div class="clear"></div>
+    </section>
+
+    <h2>Interests</h2>
+    <ul class="list">
+      <li><span class="when">01</span><span class="what">Machine learning <span>— what I build with most</span></span></li>
+      <li><span class="when">02</span><span class="what">Quant finance <span>— modeling markets and noisy data</span></span></li>
+      <li><span class="when">03</span><span class="what">Medical research <span>— ML applied to health</span></span></li>
+      <li><span class="when">04</span><span class="what">Rockets <span>— hard engineering you can watch work</span></span></li>
+      <li><span class="when">05</span><span class="what">Art &amp; film <span>— things worth looking at</span></span></li>
+    </ul>
+
+
+    <h2>Contact</h2>
+    <p>The best way to reach me is <a href="mailto:juvenson108@gmail.com">email</a>. You can also find my code on <a href="https://github.com/juvowen">GitHub</a> and me on <a href="https://www.linkedin.com/in/juvensonpierre/">LinkedIn</a>.</p>
+
+    <footer>© 2026 Juvenson Pierre</footer>
+  </main>
+</body>
+</html>
