@@ -64,15 +64,17 @@
 
     /* banner: the network drawing, blended into the page so its grey background disappears */
     .banner {
+      position: relative;
       margin: 2.5rem -1.5rem 0;
+      aspect-ratio: 2880 / 1350;
       overflow: hidden;
     }
     .banner img {
       display: block;
       width: 100%;
-      height: auto;
-      aspect-ratio: 2880 / 1350;
+      height: 100%;
       object-fit: cover;
+      transition: opacity 0.6s;
       filter: brightness(1.09) contrast(1.15);
       mix-blend-mode: multiply;
       animation: breathe 14s ease-in-out infinite;
@@ -83,6 +85,37 @@
         mix-blend-mode: screen;
       }
     }
+    /* the 3D version (network.js) takes over from the image once it is ready */
+    .banner canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .banner canvas:active { cursor: grabbing; }
+    .banner canvas:focus-visible { outline: 1px solid var(--muted); outline-offset: -2px; }
+    .banner.live canvas { opacity: 1; pointer-events: auto; }
+    .banner.live img { opacity: 0; }
+    .banner .hint {
+      position: absolute;
+      right: 1.5rem;
+      bottom: 0.25rem;
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s;
+    }
+    .banner.live .hint { opacity: 1; }
+    .banner.touched .hint { opacity: 0; }
+
     @keyframes breathe {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.035); }
@@ -195,8 +228,10 @@
       <a href="https://www.linkedin.com/in/juvensonpierre/">linkedin</a>
     </nav>
 
-    <div class="banner" aria-hidden="true">
+    <div class="banner">
       <img src="images/network.jpg" alt="">
+      <canvas role="img" tabindex="0" aria-label="A 3D network of connected points. Drag or use the arrow keys to turn it, plus and minus to zoom, 0 to reset."></canvas>
+      <p class="hint" aria-hidden="true">drag to rotate</p>
     </div>
 
     <h1>Juvenson Pierre</h1>
@@ -233,5 +268,6 @@
 
     <footer>© 2026 Juvenson Pierre</footer>
   </main>
+  <script src="network.js" defer></script>
 </body>
 </html>
